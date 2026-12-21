@@ -1,38 +1,16 @@
-name: Weekly Automated SEO & Meta Update
+# Disabled: This workflow previously ran scripts/auto_seo.py every Monday and
+# overwrote index.html, for-brands.html, and for-agencies.html on main, causing
+# keyword stuffing and repeated Git merge conflicts.
+# You can safely delete this file with: git rm .github/workflows/weekly_seo.yml
+
+name: Weekly Automated SEO & Meta Update (Disabled)
 
 on:
-  schedule:
-    # Run every Monday at 00:00 UTC
-    - cron: '0 0 * * 1'
-  workflow_dispatch: # Allows manual trigger from GitHub UI
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
   seo-update:
+    if: false
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Run Auto SEO Keyword Discovery
-        env:
-          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python scripts/auto_seo.py
-
-      - name: Ping Search Engine Crawlers (Google & Bing)
-        run: python scripts/ping_search_engines.py
-
-      - name: Commit and Push SEO Changes
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore(seo): automated weekly keyword discovery & search engine crawler ping [skip ci]"
-          file_pattern: "index.html for-brands.html for-agencies.html sitemap.xml robots.txt"
+      - run: echo "Disabled"
