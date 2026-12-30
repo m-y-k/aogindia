@@ -631,9 +631,59 @@
   color: #a8a08a;
   margin-top: 3px;
 }
-@media (max-width: 640px) {
-  .hero-proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
-  .hero-cta-secondary { padding: 12px 18px; font-size: 0.78rem; }
+.hero-trusted-bar {
+  max-width: 820px;
+  margin: 22px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 122, 26, 0.16);
+}
+.hero-trusted-label {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a8a08a;
+  margin-bottom: 12px;
+}
+.hero-trusted-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.hero-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(13, 16, 12, 0.82);
+  border: 1px solid rgba(255, 122, 26, 0.22);
+  padding: 6px 11px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #f4ead4;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  letter-spacing: 0.5px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-brand-pill:hover {
+  border-color: var(--accent, #ff7a1a);
+  transform: translateY(-2px);
+}
+.hero-brand-pill img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+}
+@media (max-width: 768px) {
+  .hero-trusted-bar { display: none !important; }
+  .hero-proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+  .hero-proof-pill { padding: 7px 8px; }
+  .hero-cta-secondary { padding: 11px 16px; font-size: 0.74rem; }
 }
 
 /* ─── GAMING STUDIO BACKDROP FOR AGENCY SECTION ─── */
@@ -748,8 +798,52 @@
 @media (max-width: 900px) {
   .client-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 580px) {
-  .client-showcase-grid { grid-template-columns: 1fr; gap: 12px; }
+@media (max-width: 768px) {
+  .brands { padding: 42px 0 !important; }
+  .client-showcase-grid {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-columns: calc(50% - 5px) !important;
+    gap: 10px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    margin-top: 20px !important;
+    padding-bottom: 6px !important;
+  }
+  .client-showcase-grid::-webkit-scrollbar { display: none !important; }
+  .client-showcase-card {
+    scroll-snap-align: start;
+    padding: 16px 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .client-card-head { justify-content: center !important; }
+  .client-card-logo { width: 56px !important; height: 56px !important; padding: 6px !important; }
+  .client-card-title, .client-card-metrics, .client-card-link { display: none !important; }
+
+  /* Mobile horizontal sliders for non-essential card grids */
+  .agency-keyword-section { padding: 42px 0 !important; }
+  .agency-kw-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 12px !important;
+    padding-bottom: 8px !important;
+  }
+  .agency-kw-grid::-webkit-scrollbar { display: none !important; }
+  .agency-kw-card {
+    flex: 0 0 76vw !important;
+    max-width: 270px !important;
+    scroll-snap-align: start !important;
+    padding: 16px !important;
+  }
 }
 
 /* ─── ABOUT SECTION ─── */
@@ -1227,17 +1321,9 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
       <p class="hero-desc">
         AOG India eSports is a specialist <strong>gaming &amp; esports influencer marketing agency in India</strong> connecting brands with 200+ Mobile &amp; PC gaming creators across <strong>BGMI, Free Fire, Valorant, Minecraft &amp; GTA V</strong> for mobile game &amp; YouTube/Instagram campaigns.
       </p>
-      <div class="hero-cta-group">
-        <a href="for-brands.html" class="hero-cta">
-          FOR BRANDS &amp; PUBLISHERS <i class='bx bx-right-arrow-alt'></i>
-        </a>
-        <a href="for-agencies.html" class="hero-cta-secondary">
-          FOR AGENCIES (WHITE-LABEL) <i class='bx bx-buildings'></i>
-        </a>
-        <a href="#contact" class="hero-cta-secondary">
-          START A CAMPAIGN <i class='bx bx-send'></i>
-        </a>
-      </div>
+      <a href="#contact" class="hero-cta">
+        WORK WITH US <i class='bx bx-right-arrow-alt'></i>
+      </a>
 
       <div class="hero-proof-strip" aria-label="AOG India eSports verified campaign scale">
         <div class="hero-proof-pill">
@@ -1255,6 +1341,21 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
         <div class="hero-proof-pill">
           <span class="hero-proof-val">₹25</span>
           <span class="hero-proof-lbl">Best Mobile CPI</span>
+        </div>
+      </div>
+
+      <div class="hero-trusted-bar" aria-label="Trusted by gaming and tech brands">
+        <span class="hero-trusted-label">Trusted By Gaming, Tech &amp; Consumer Brands</span>
+        <div class="hero-trusted-logos">
+          <a href="blog/rooter-bgmi-creator-campaign-case-study.html" class="hero-brand-pill"><img src="images/brands/rooter.webp" alt="Rooter Logo"> Rooter</a>
+          <a href="blog/spinbot-gaming-creator-campaign-case-study.html" class="hero-brand-pill"><img src="images/brands/spinbot.webp" alt="SpinBot Logo"> SpinBot</a>
+          <a href="blog/last-pirates-mobile-game-campaign-case-study.html" class="hero-brand-pill"><img src="images/brands/last_pirates.webp" alt="Last Pirates Logo"> Last Pirates</a>
+          <a href="blog/bonusbuddy-gaming-creator-campaign-case-study.html" class="hero-brand-pill"><img src="images/brands/bonusbuddy.webp" alt="BonusBuddy Logo"> BonusBuddy</a>
+          <a href="blog/save8-ai-gaming-creator-campaign-case-study.html" class="hero-brand-pill"><img src="images/brands/save8.webp" alt="Save8 AI Logo"> Save8 AI</a>
+          <a href="#brands" class="hero-brand-pill"><img src="images/brands/bajaj_finserv.webp" alt="Bajaj Insta EMI Card Logo"> Bajaj Insta EMI</a>
+          <a href="#brands" class="hero-brand-pill"><img src="images/brands/flova_ai.webp" alt="FlovaAI Logo"> FlovaAI</a>
+          <a href="#brands" class="hero-brand-pill"><img src="images/brands/1win.webp" alt="1Win Logo"> 1Win</a>
+          <a href="#brands" class="hero-brand-pill"><img src="images/brands/1xbet.webp" alt="1xBet Logo"> 1xBet</a>
         </div>
       </div>
     </div>
@@ -1353,6 +1454,89 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== ALTERNATING SPLIT SHOWCASE (Text Left / Image Right -> Image Left / Text Right) ========== -->
+  <style>
+    .aog-split-showcase{padding:72px 0;border-top:1px solid rgba(255,122,26,.1);background:#070806}
+    .aog-split-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .aog-split-row+.aog-split-row{margin-top:72px}
+    .aog-split-row--reverse .aog-split-media{order:-1}
+    .aog-split-kicker{display:inline-block;font-family:var(--font-mono,monospace);font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:#ffc23a;background:rgba(255,194,58,.08);border:1px solid rgba(255,194,58,.28);padding:4px 12px;border-radius:3px;margin-bottom:14px}
+    .aog-split-copy h2{font-family:var(--font-heading,'Black Ops One',sans-serif);font-size:clamp(1.4rem,3vw,2.15rem);text-transform:uppercase;letter-spacing:1.2px;color:#f4ead4;line-height:1.2;margin:0 0 14px;font-weight:400}
+    .aog-split-copy h2 span{color:var(--accent,#ff7a1a)}
+    .aog-split-copy p{font-size:.94rem;color:#a8a08a;line-height:1.7;margin:0 0 18px}
+    .aog-split-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+    .aog-split-list li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#c8bfa8;line-height:1.5}
+    .aog-split-list li i{color:var(--accent,#ff7a1a);font-size:1.1rem;flex-shrink:0;margin-top:2px}
+    .aog-split-media{position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(255,122,26,.28);box-shadow:0 16px 48px rgba(0,0,0,.65),0 0 36px rgba(255,122,26,.12);background:#0d100c}
+    .aog-split-media::before{content:'';position:absolute;top:-1px;left:-1px;width:22px;height:22px;border-top:2px solid var(--accent,#ff7a1a);border-left:2px solid var(--accent,#ff7a1a);z-index:2;pointer-events:none}
+    .aog-split-media img{width:100%;height:340px;object-fit:cover;display:block;filter:contrast(1.06) brightness(.94);transition:transform .45s ease}
+    .aog-split-media:hover img{transform:scale(1.03)}
+    .aog-split-badge{position:absolute;bottom:14px;left:14px;right:14px;background:rgba(7,8,6,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,122,26,.3);padding:10px 14px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono,monospace);font-size:.66rem;color:#f4ead4;letter-spacing:.8px;text-transform:uppercase}
+    .aog-split-badge strong{color:#ffc23a}
+    @media(max-width:860px){
+      .aog-split-showcase{padding:36px 0}
+      .aog-split-row{grid-template-columns:1fr;gap:18px}
+      .aog-split-row+.aog-split-row{margin-top:34px}
+      .aog-split-row--reverse .aog-split-media{order:0}
+      .aog-split-media img{height:185px}
+      .aog-split-copy p{font-size:.84rem;margin-bottom:12px}
+      .aog-split-list{gap:6px;margin-bottom:16px}
+      .aog-split-list li{font-size:.8rem}
+    }
+    @media(max-width:768px){
+      .aog-split-showcase{display:none !important}
+    }
+  </style>
+  <section class="aog-split-showcase" aria-label="Creator Campaigns and Esports Production">
+    <div class="container">
+
+      <!-- Row 1: Text Left, Image Right -->
+      <div class="aog-split-row">
+        <div class="aog-split-copy">
+          <span class="aog-split-kicker">01 // CREATOR PRODUCTION &amp; CAMPAIGNS</span>
+          <h2>High-Impact <span>YouTube &amp; Reels</span> Creator Execution</h2>
+          <p>We pair brands with vetted Indian gaming, tech, and Gen Z creators who weave your product naturally into gameplay, reviews, and short-form Reels—driving real installs and purchases instead of skipped ads.</p>
+          <ul class="aog-split-list">
+            <li><i class='bx bx-check-shield'></i><span><strong>200+ Curated Creators:</strong> BGMI, Free Fire, Valorant, Minecraft &amp; Tech YouTubers.</span></li>
+            <li><i class='bx bx-trending-up'></i><span><strong>Proven Performance:</strong> 5M+ views for Spinbot, 2M+ views for BonusBuddy, 1.6M+ for Save8 AI.</span></li>
+            <li><i class='bx bx-bar-chart-alt-2'></i><span><strong>Transparent Attribution:</strong> UTM tracking, share virality breakdown &amp; CAC reporting.</span></li>
+          </ul>
+          <a href="for-brands.html" class="hero-cta">Explore Brand Solutions <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="aog-split-media">
+          <img src="images/gaming-studio-bg.jpg" alt="AOG India eSports gaming creator studio setup" loading="lazy" width="1280" height="720">
+          <div class="aog-split-badge">
+            <span>Spinbot &amp; BonusBuddy</span>
+            <strong>7M+ Combined Views</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Image Left, Text Right -->
+      <div class="aog-split-row aog-split-row--reverse">
+        <div class="aog-split-copy">
+          <span class="aog-split-kicker">02 // MOBILE GAMES, ESPORTS &amp; AGENCIES</span>
+          <h2>Built for <span>Game Launches</span> &amp; Agency Partners</h2>
+          <p>Whether you are launching a mobile game across India or running white-label creator campaigns for an agency client, our esports and gaming execution desk handles shortlisting, briefing, and delivery end-to-end.</p>
+          <ul class="aog-split-list">
+            <li><i class='bx bx-mobile-alt'></i><span><strong>Mobile Game User Acquisition:</strong> 12,000+ installs at ₹25 CPI for Last Pirates.</span></li>
+            <li><i class='bx bx-crown'></i><span><strong>Live Stream &amp; Title Sponsorships:</strong> 5M+ monthly impressions with category exclusivity.</span></li>
+            <li><i class='bx bx-buildings'></i><span><strong>100% White-Label Ready:</strong> Dedicated gaming creator desk for digital, PR &amp; media agencies.</span></li>
+          </ul>
+          <a href="mobile-game-influencer-marketing-india.html" class="hero-cta">Mobile Game Marketing <i class='bx bx-right-arrow-alt'></i></a>
+        </div>
+        <div class="aog-split-media">
+          <img src="images/hero-arena-bg.jpg" alt="AOG India eSports tournament arena and creator stage" loading="lazy" width="1280" height="720">
+          <div class="aog-split-badge">
+            <span>Last Pirates Launch</span>
+            <strong>12K+ Installs &bull; ₹25 CPI</strong>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1643,15 +1827,15 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
     .brand-review-card::before{content:open-quote;position:absolute;top:-8px;left:18px;font-size:4rem;line-height:1;color:var(--accent,#ff7a1a);opacity:.2;font-family:Georgia,serif}
     .brand-review-text{font-size:.88rem;color:#c8bfa8;line-height:1.75;font-style:italic;margin-bottom:18px}
     .brand-review-author{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,122,26,.1);padding-top:14px}
-    .brand-review-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading,'Black Ops One',sans-serif);font-size:.85rem;color:#070806;flex-shrink:0}
-    .br-avatar-r{background:linear-gradient(135deg,#ff7a1a,#ffc23a)}
-    .br-avatar-b{background:linear-gradient(135deg,#ffc23a,#ff7a1a)}
-    .br-avatar-s{background:linear-gradient(135deg,#ff4a1a,#ff7a1a)}
-    .br-avatar-w{background:linear-gradient(135deg,#1aff7a,#ffc23a)}
+    .brand-review-avatar{width:42px;height:42px;border-radius:6px;background:rgba(7,8,6,.95);border:1px solid rgba(255,122,26,.28);display:flex;align-items:center;justify-content:center;padding:5px;flex-shrink:0;overflow:hidden}
+    .brand-review-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand-review-avatar.br-avatar-anon{font-size:1.25rem;color:var(--accent,#ff7a1a);background:rgba(255,122,26,.1)}
     .brand-review-meta{display:flex;flex-direction:column}
     .brand-review-name{font-family:var(--font-heading,'Black Ops One',sans-serif);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;color:#f4ead4}
     .brand-review-role{font-family:var(--font-mono,monospace);font-size:.6rem;color:#a8a08a;margin-top:2px}
-    .brand-reviews-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:16px}
+    .brand-reviews-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+    .brand-reviews-nav{display:flex;justify-content:center;align-items:center;gap:10px}
+    .brand-reviews-arrows{display:flex;align-items:center;gap:10px}
     .brand-reviews-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,122,26,.25);cursor:pointer;transition:background .2s,transform .2s}
     .brand-reviews-dot.active{background:var(--accent,#ff7a1a);transform:scale(1.3)}
     .brand-reviews-note{font-family:var(--font-mono,monospace);font-size:.6rem;color:#6a6258;text-align:center;margin-top:12px}
@@ -1672,7 +1856,7 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
           <div class="brand-review-card">
             <p class="brand-review-text">&ldquo;Rooter needed creators who already lived inside gaming culture &mdash; not influencers paid to pretend. AOG India gave us exactly that. The installs we tracked from creator integrations outperformed our in-app ad spend 3x in the same period.&rdquo;</p>
             <div class="brand-review-author">
-              <div class="brand-review-avatar br-avatar-r">R</div>
+              <div class="brand-review-avatar"><img src="images/brands/rooter.webp" alt="Rooter Logo" loading="lazy"></div>
               <div class="brand-review-meta">
                 <div class="brand-review-name">Rooter</div>
                 <div class="brand-review-role">India's Gaming &amp; Esports Streaming Platform &middot; Campaign Partner</div>
@@ -1682,7 +1866,7 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
           <div class="brand-review-card">
             <p class="brand-review-text">&ldquo;BonusBuddy's entire audience is gamers aged 16&ndash;28. AOG India's creator network is where they spend their time. Within 2 weeks of our campaign going live, we saw a 40% spike in new signups from the 18&ndash;24 segment.&rdquo;</p>
             <div class="brand-review-author">
-              <div class="brand-review-avatar br-avatar-b">B</div>
+              <div class="brand-review-avatar"><img src="images/brands/bonusbuddy.webp" alt="BonusBuddy Logo" loading="lazy"></div>
               <div class="brand-review-meta">
                 <div class="brand-review-name">BonusBuddy</div>
                 <div class="brand-review-role">Gaming Rewards Platform &middot; Campaign Partner</div>
@@ -1692,7 +1876,7 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
           <div class="brand-review-card">
             <p class="brand-review-text">&ldquo;What surprised us was how organically creators talked about Spinbot. There was no forced script &mdash; they genuinely integrated our app into their stream flow. That authenticity is what drove conversions our paid ads never could.&rdquo;</p>
             <div class="brand-review-author">
-              <div class="brand-review-avatar br-avatar-s">S</div>
+              <div class="brand-review-avatar"><img src="images/brands/spinbot.webp" alt="SpinBot Logo" loading="lazy"></div>
               <div class="brand-review-meta">
                 <div class="brand-review-name">Spinbot</div>
                 <div class="brand-review-role">Gaming App &middot; Campaign Partner</div>
@@ -1702,7 +1886,7 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
           <div class="brand-review-card">
             <p class="brand-review-text">&ldquo;Category exclusivity was the game-changer. Our competitor ran ads everywhere &mdash; but inside the gaming creator ecosystem, only our brand existed. That positioning was invaluable during our product launch.&rdquo;</p>
             <div class="brand-review-author">
-              <div class="brand-review-avatar br-avatar-w">D</div>
+              <div class="brand-review-avatar br-avatar-anon"><i class='bx bx-package'></i></div>
               <div class="brand-review-meta">
                 <div class="brand-review-name">D2C Accessories Brand</div>
                 <div class="brand-review-role">Marketing Head &middot; Mumbai &middot; Standard Partner</div>
@@ -1710,51 +1894,23 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
             </div>
           </div>
         </div>
-        <div class="brand-reviews-nav" id="brandReviewNav">
-          <div class="brand-reviews-dot active" data-idx="0"></div>
-          <div class="brand-reviews-dot" data-idx="1"></div>
-          <div class="brand-reviews-dot" data-idx="2"></div>
-          <div class="brand-reviews-dot" data-idx="3"></div>
+        <div class="brand-reviews-controls">
+          <div class="brand-reviews-nav" id="brandReviewNav">
+            <div class="brand-reviews-dot active" data-idx="0"></div>
+            <div class="brand-reviews-dot" data-idx="1"></div>
+            <div class="brand-reviews-dot" data-idx="2"></div>
+            <div class="brand-reviews-dot" data-idx="3"></div>
+          </div>
+          <div class="brand-reviews-arrows">
+            <button type="button" class="services-arrow-btn" id="brandReviewPrev" aria-label="Previous brand review"><i class='bx bx-chevron-left'></i></button>
+            <button type="button" class="services-arrow-btn" id="brandReviewNext" aria-label="Next brand review"><i class='bx bx-chevron-right'></i></button>
+          </div>
         </div>
       </div>
       <p class="brand-reviews-note">* Rooter, BonusBuddy and Spinbot are campaign partners. The last testimonial is anonymized at brand request.</p>
     </div>
   </section>
 
-
-  <section class="stats" id="stats">
-    <div class="container">
-      <div class="stats-marquee-wrap" data-aos="fade-up">
-        <div class="stats-track">
-
-          <div class="stat-card">
-            <div class="stat-icon"><i class='bx bx-group'></i></div>
-            <div class="stat-value" data-count="1000000">1M+</div>
-            <div class="stat-label">Combined Subscribers</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon"><i class='bx bx-play-circle'></i></div>
-            <div class="stat-value" data-count="3000000">3M+</div>
-            <div class="stat-label">Monthly Views</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon"><i class='bx bx-bar-chart-alt-2'></i></div>
-            <div class="stat-value" data-count="30000">30K+</div>
-            <div class="stat-label">Avg Views / Upload</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon"><i class='bx bx-group'></i></div>
-            <div class="stat-value with-plus" data-count="200">200+</div>
-            <div class="stat-label">Influencer Network</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ========== AGENCY KEYWORD SECTION ========== -->
   <section class="agency-keyword-section" id="gaming-marketing-agency-india" aria-label="About AOG India eSports gaming marketing agency">
@@ -2189,9 +2345,12 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
     .aog-faq-item h3{font-family:var(--font-heading,'Black Ops One',sans-serif);font-size:.92rem;color:#f4ead4;letter-spacing:.6px;line-height:1.4;margin:0 0 10px;font-weight:400}
     .aog-faq-item p{font-size:.86rem;color:#a8a08a;line-height:1.65;margin:0}
     @media(max-width:768px){
-      .aog-faq-section{padding:48px 0}
-      .aog-faq-grid{grid-template-columns:1fr;gap:12px}
-      .aog-faq-item{padding:16px}
+      .aog-faq-section{padding:40px 0}
+      .aog-faq-grid{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;scroll-snap-type:x mandatory !important;-webkit-overflow-scrolling:touch !important;scrollbar-width:none !important;gap:12px !important;margin-top:20px !important;padding-bottom:8px !important}
+      .aog-faq-grid::-webkit-scrollbar{display:none !important}
+      .aog-faq-item{flex:0 0 82vw !important;max-width:300px !important;scroll-snap-align:start !important;padding:16px !important}
+      .aog-faq-item h3{font-size:.84rem;margin-bottom:8px}
+      .aog-faq-item p{font-size:.8rem}
     }
   </style>
   <section class="aog-faq-section" id="faq" aria-label="Frequently Asked Questions about AOG India eSports">
@@ -2663,22 +2822,35 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
     };
   </script>
 
-  <!-- Brand reviews carousel dots -->
+  <!-- Brand reviews carousel dots & slide buttons -->
   <script defer>
     (function () {
       var car = document.getElementById('brandReviewTrack');
       var dots = document.querySelectorAll('#brandReviewNav .brand-reviews-dot');
-      if (!car || !dots.length) return;
+      var prevBtn = document.getElementById('brandReviewPrev');
+      var nextBtn = document.getElementById('brandReviewNext');
+      if (!car) return;
+      function getStep() {
+        return car.firstElementChild ? car.firstElementChild.offsetWidth + 20 : 340;
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          car.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          car.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+      }
       dots.forEach(function (dot) {
         dot.addEventListener('click', function () {
           var idx = parseInt(this.getAttribute('data-idx'));
-          var cardW = car.firstElementChild ? car.firstElementChild.offsetWidth + 20 : car.scrollWidth / dots.length;
-          car.scrollTo({ left: idx * cardW, behavior: 'smooth' });
+          car.scrollTo({ left: idx * getStep(), behavior: 'smooth' });
         });
       });
       car.addEventListener('scroll', function () {
-        var cardW = car.firstElementChild ? car.firstElementChild.offsetWidth + 20 : car.scrollWidth / dots.length;
-        var idx = Math.min(dots.length - 1, Math.max(0, Math.round(car.scrollLeft / cardW)));
+        var idx = Math.min(dots.length - 1, Math.max(0, Math.round(car.scrollLeft / getStep())));
         dots.forEach(function (d, i) { if (d) d.classList.toggle('active', i === idx); });
       }, { passive: true });
     })();
@@ -2768,6 +2940,28 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
       });
     })();
     }); // end window load
+  </script>
+
+  <!-- Mobile 2x2 Client Grid Auto-Slide -->
+  <script defer>
+    (function () {
+      var grid = document.querySelector('#brands .client-showcase-grid');
+      if (!grid) return;
+      var paused = false;
+      grid.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+      grid.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 4500); }, { passive: true });
+      setInterval(function () {
+        if (paused || window.innerWidth > 768) return;
+        var maxScroll = grid.scrollWidth - grid.clientWidth;
+        if (maxScroll <= 10) return;
+        var step = grid.clientWidth + 10;
+        if (grid.scrollLeft + 10 >= maxScroll) {
+          grid.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          grid.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      }, 3200);
+    })();
   </script>
 
   <!-- Gaming News Section & Fetch script paused per user request -->
