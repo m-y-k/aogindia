@@ -1,0 +1,29 @@
+name: Submit URLs to IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "sitemap.xml"
+      - "89ca74964d6f4c24a1c034e6603caf58.txt"
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Wait for GitHub Pages / CDN propagation
+        run: sleep 30
+
+      - name: Submit sitemap URLs to IndexNow
+        run: python scripts/indexnow_submit.py
