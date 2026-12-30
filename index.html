@@ -555,6 +555,203 @@
 ══════════════════════════════════════════════════════════════ -->
 <style id="game-art-and-mobile-polish">
 
+/* ─── HERO ARENA & ENTERPRISE WELCOME UI (Loaded.gg / 100T inspired) ─── */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 40%, rgba(255, 122, 26, 0.14) 0%, rgba(7, 8, 6, 0.65) 60%, #070806 100%),
+    url('images/hero-arena-bg.jpg') center center / cover no-repeat,
+    #070806 !important;
+}
+.hero-bg-overlay {
+  background:
+    linear-gradient(180deg, rgba(7,8,6,0.72) 0%, rgba(7,8,6,0.35) 45%, rgba(7,8,6,0.92) 100%),
+    radial-gradient(circle at 50% 42%, transparent 25%, rgba(7,8,6,0.78) 100%) !important;
+}
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading, 'Black Ops One', sans-serif);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f4ead4;
+  background: rgba(13, 16, 12, 0.78);
+  border: 1px solid rgba(255, 122, 26, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 14px 24px;
+  text-decoration: none;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: all 0.22s ease;
+}
+.hero-cta-secondary:hover {
+  border-color: var(--accent-2, #ffc23a);
+  color: var(--accent-2, #ffc23a);
+  background: rgba(255, 122, 26, 0.12);
+  transform: translateY(-2px);
+}
+.hero-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 780px;
+  margin: 26px auto 0;
+}
+.hero-proof-pill {
+  background: rgba(13, 16, 12, 0.78);
+  border: 1px solid rgba(255, 122, 26, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 12px;
+  border-radius: 3px;
+  text-align: center;
+}
+.hero-proof-val {
+  display: block;
+  font-family: var(--font-heading, 'Black Ops One', sans-serif);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  color: var(--accent, #ff7a1a);
+  line-height: 1.1;
+}
+.hero-proof-lbl {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a8a08a;
+  margin-top: 3px;
+}
+@media (max-width: 640px) {
+  .hero-proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  .hero-cta-secondary { padding: 12px 18px; font-size: 0.78rem; }
+}
+
+/* ─── GAMING STUDIO BACKDROP FOR AGENCY SECTION ─── */
+.agency-keyword-section {
+  position: relative;
+  background:
+    linear-gradient(180deg, #070806 0%, rgba(7, 8, 6, 0.84) 45%, #070806 100%),
+    url('images/gaming-studio-bg.jpg') center center / cover no-repeat,
+    #070806;
+}
+
+/* ─── REAL CLIENT SHOWCASE GRID ─── */
+.client-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+.client-showcase-card {
+  background: rgba(13, 16, 12, 0.9);
+  border: 1px solid rgba(255, 122, 26, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.client-showcase-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 14px; height: 14px;
+  border-top: 2px solid var(--accent, #ff7a1a);
+  border-left: 2px solid var(--accent, #ff7a1a);
+  pointer-events: none;
+}
+.client-showcase-card:hover {
+  border-color: rgba(255, 122, 26, 0.58);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255, 122, 26, 0.16);
+}
+.client-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.client-card-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  background: rgba(7, 8, 6, 0.95);
+  border: 1px solid rgba(255, 122, 26, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.client-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.client-card-title h3 {
+  font-family: var(--font-heading, 'Black Ops One', sans-serif);
+  font-size: 1rem;
+  color: #f4ead4;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 3px;
+  font-weight: 400;
+}
+.client-card-cat {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #a8a08a;
+}
+.client-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.client-metric-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #ffc23a;
+  background: rgba(255, 194, 58, 0.08);
+  border: 1px solid rgba(255, 194, 58, 0.28);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.client-card-link {
+  margin-top: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.66rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent, #ff7a1a);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 900px) {
+  .client-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .client-showcase-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
 /* ─── ABOUT SECTION ─── */
 .about {
   position: relative;
@@ -1030,9 +1227,36 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
       <p class="hero-desc">
         AOG India eSports is a specialist <strong>gaming &amp; esports influencer marketing agency in India</strong> connecting brands with 200+ Mobile &amp; PC gaming creators across <strong>BGMI, Free Fire, Valorant, Minecraft &amp; GTA V</strong> for mobile game &amp; YouTube/Instagram campaigns.
       </p>
-      <a href="#contact" class="hero-cta" data-aos="fade-up" data-aos-delay="680">
-        WORK WITH US <i class='bx bx-right-arrow-alt'></i>
-      </a>
+      <div class="hero-cta-group">
+        <a href="for-brands.html" class="hero-cta">
+          FOR BRANDS &amp; PUBLISHERS <i class='bx bx-right-arrow-alt'></i>
+        </a>
+        <a href="for-agencies.html" class="hero-cta-secondary">
+          FOR AGENCIES (WHITE-LABEL) <i class='bx bx-buildings'></i>
+        </a>
+        <a href="#contact" class="hero-cta-secondary">
+          START A CAMPAIGN <i class='bx bx-send'></i>
+        </a>
+      </div>
+
+      <div class="hero-proof-strip" aria-label="AOG India eSports verified campaign scale">
+        <div class="hero-proof-pill">
+          <span class="hero-proof-val">15M+</span>
+          <span class="hero-proof-lbl">Campaign Views</span>
+        </div>
+        <div class="hero-proof-pill">
+          <span class="hero-proof-val">200+</span>
+          <span class="hero-proof-lbl">Vetted Creators</span>
+        </div>
+        <div class="hero-proof-pill">
+          <span class="hero-proof-val">50K+</span>
+          <span class="hero-proof-lbl">Verified Signups</span>
+        </div>
+        <div class="hero-proof-pill">
+          <span class="hero-proof-val">₹25</span>
+          <span class="hero-proof-lbl">Best Mobile CPI</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1259,68 +1483,152 @@ body, html { overflow-x: hidden; text-rendering: optimizeLegibility; -webkit-fon
   <!-- ========== BRANDS ========== -->
   <section class="brands" id="brands" aria-label="Brands AOG India eSports has worked with">
     <div class="container">
-      <div class="section-heading" data-aos="fade-up">
-        <h2>Brands We've <span>Worked With</span></h2>
-        <p>Gaming brands, apps, and platforms that trust AOG India eSports for creator-led campaigns.</p>
+      <div class="section-heading">
+        <h2>Brands &amp; Verified <span>Campaign Results</span></h2>
+        <p>Real gaming, tech, and fintech brands that scaled views, installs, and sales with AOG India eSports.</p>
       </div>
-      <div class="brands-marquee-wrap" data-aos="fade-up" data-aos-delay="100">
-        <div class="brands-track">
+      <div class="client-showcase-grid">
 
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/rooter.webp" alt="Rooter Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">Rooter</div>
-            <div class="brand-cat">Gaming Platform</div>
+        <a href="blog/spinbot-gaming-creator-campaign-case-study.html" class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/spinbot.webp" alt="SpinBot Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>SpinBot</h3>
+              <span class="client-card-cat">Gaming Tech &amp; App</span>
+            </div>
           </div>
-
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/1win.webp" alt="1Win Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">1Win</div>
-            <div class="brand-cat">Gaming &amp; Esports</div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">5M+ Views</span>
+            <span class="client-metric-tag">25K+ Shares</span>
+            <span class="client-metric-tag">19K+ Signups</span>
           </div>
+          <span class="client-card-link">Read SpinBot Case Study <i class='bx bx-right-arrow-alt'></i></span>
+        </a>
 
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/1xbet.webp" alt="1xBet Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">1xBet</div>
-            <div class="brand-cat">Sports &amp; Gaming</div>
+        <a href="blog/last-pirates-mobile-game-campaign-case-study.html" class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/last_pirates.webp" alt="Last Pirates Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>Last Pirates</h3>
+              <span class="client-card-cat">Mobile Game Publisher</span>
+            </div>
           </div>
-
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/spinbot.webp" alt="SpinBot Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">SpinBot</div>
-            <div class="brand-cat">Gaming Tech</div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">4M+ Views</span>
+            <span class="client-metric-tag">12K+ Installs</span>
+            <span class="client-metric-tag">₹25 CPI</span>
           </div>
+          <span class="client-card-link">Read Last Pirates Case Study <i class='bx bx-right-arrow-alt'></i></span>
+        </a>
 
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/save8.webp" alt="Save8 AI Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">Save8 AI</div>
-            <div class="brand-cat">AI Agent for Offers</div>
+        <a href="blog/bonusbuddy-gaming-creator-campaign-case-study.html" class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/bonusbuddy.webp" alt="BonusBuddy Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>BonusBuddy</h3>
+              <span class="client-card-cat">Gaming Rewards Platform</span>
+            </div>
           </div>
-
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/flova_ai.webp" alt="FlovaAI Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">FlovaAI</div>
-            <div class="brand-cat">AI Assistant</div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">2M+ Views</span>
+            <span class="client-metric-tag">15K+ Signups</span>
+            <span class="client-metric-tag">₹0.20 CPV</span>
           </div>
+          <span class="client-card-link">Read BonusBuddy Case Study <i class='bx bx-right-arrow-alt'></i></span>
+        </a>
 
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/bajaj_finserv.webp" alt="Bajaj Insta EMI Card Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">Bajaj Insta EMI</div>
-            <div class="brand-cat">Fintech Card</div>
+        <a href="blog/rooter-bgmi-creator-campaign-case-study.html" class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/rooter.webp" alt="Rooter Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>Rooter</h3>
+              <span class="client-card-cat">Gaming Streaming Platform</span>
+            </div>
           </div>
-
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/last_pirates.webp" alt="Last Pirates Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">Last Pirates</div>
-            <div class="brand-cat">Mobile Game</div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">1.4M+ Views</span>
+            <span class="client-metric-tag">58.6K Shares</span>
+            <span class="client-metric-tag">₹1L+ Sales</span>
           </div>
+          <span class="client-card-link">Read Rooter Case Study <i class='bx bx-right-arrow-alt'></i></span>
+        </a>
 
-          <div class="brand-card">
-            <div class="brand-logo-wrap"><img src="images/brands/bonusbuddy.webp" alt="BonusBuddy Logo" class="brand-logo-img" loading="lazy"></div>
-            <div class="brand-name">BonusBuddy</div>
-            <div class="brand-cat">Gaming Rewards</div>
+        <a href="blog/save8-ai-gaming-creator-campaign-case-study.html" class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/save8.webp" alt="Save8 AI Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>Save8 AI</h3>
+              <span class="client-card-cat">AI Agent for Offers</span>
+            </div>
           </div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">1.6M+ Views</span>
+            <span class="client-metric-tag">4.8K+ Signups</span>
+            <span class="client-metric-tag">₹2L Budget</span>
+          </div>
+          <span class="client-card-link">Read Save8 AI Case Study <i class='bx bx-right-arrow-alt'></i></span>
+        </a>
 
+        <div class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/bajaj_finserv.webp" alt="Bajaj Insta EMI Card Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>Bajaj Insta EMI</h3>
+              <span class="client-card-cat">Fintech Card</span>
+            </div>
+          </div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">Gen Z &amp; Tech</span>
+            <span class="client-metric-tag">Creator Outreach</span>
+          </div>
+          <span class="client-card-link">Fintech Youth Activation</span>
         </div>
+
+        <div class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/flova_ai.webp" alt="FlovaAI Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>FlovaAI</h3>
+              <span class="client-card-cat">AI Assistant</span>
+            </div>
+          </div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">Tech Creators</span>
+            <span class="client-metric-tag">YouTube &amp; Reels</span>
+          </div>
+          <span class="client-card-link">Consumer AI Campaign</span>
+        </div>
+
+        <div class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/1win.webp" alt="1Win Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>1Win</h3>
+              <span class="client-card-cat">Gaming &amp; Esports</span>
+            </div>
+          </div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">High-Reach Creators</span>
+            <span class="client-metric-tag">Multi-Platform</span>
+          </div>
+          <span class="client-card-link">Esports Creator Activation</span>
+        </div>
+
+        <div class="client-showcase-card">
+          <div class="client-card-head">
+            <div class="client-card-logo"><img src="images/brands/1xbet.webp" alt="1xBet Logo" loading="lazy"></div>
+            <div class="client-card-title">
+              <h3>1xBet</h3>
+              <span class="client-card-cat">Sports &amp; Gaming</span>
+            </div>
+          </div>
+          <div class="client-card-metrics">
+            <span class="client-metric-tag">Sports &amp; Gaming</span>
+            <span class="client-metric-tag">Creator Integrations</span>
+          </div>
+          <span class="client-card-link">Brand Sponsorship Wave</span>
+        </div>
+
       </div>
     </div>
   </section>
